@@ -1,0 +1,73 @@
+@startuml
+skinparam roundcorner 0
+
+hide circle
+
+' Define shapes
+!define Entity(name) class name << (E, LightBlue) >>
+!define Attribute(name) class name << (A, LightPink) >>
+!define Relationship(name) class name << (R, LightGreen) >>
+
+' Entities (Rectangles)
+class User << (E, LightBlue) >> {
+}
+
+class PasswordEntry << (E, LightBlue) >> {
+}
+
+class SecurityQuestion << (E, LightBlue) >> {
+}
+
+class UserSecurityAnswer << (E, LightBlue) >> {
+}
+
+' Attributes for User (Ovals)
+class "id (PK)" as U_id << (O, LightPink) >>
+class "name" as U_name << (O, LightPink) >>
+class "username" as U_username << (O, LightPink) >>
+class "email" as U_email << (O, LightPink) >>
+
+User -- U_id
+User -- U_name
+User -- U_username
+User -- U_email
+
+' Attributes for PasswordEntry (Ovals)
+class "id (PK)" as P_id << (O, LightPink) >>
+class "accountName" as P_accountName << (O, LightPink) >>
+class "encryptedPassword" as P_encryptedPassword << (O, LightPink) >>
+
+PasswordEntry -- P_id
+PasswordEntry -- P_accountName
+PasswordEntry -- P_encryptedPassword
+
+' Attributes for SecurityQuestion (Ovals)
+class "id (PK)" as SQ_id << (O, LightPink) >>
+class "questionText" as SQ_text << (O, LightPink) >>
+
+SecurityQuestion -- SQ_id
+SecurityQuestion -- SQ_text
+
+' Attributes for UserSecurityAnswer (Ovals)
+class "id (PK)" as USA_id << (O, LightPink) >>
+class "answerHash" as USA_hash << (O, LightPink) >>
+
+UserSecurityAnswer -- USA_id
+UserSecurityAnswer -- USA_hash
+
+' Relationships (Diamonds)
+class "Owns" as Rel_Owns << (D, LightGreen) >>
+class "Answers" as Rel_Answers << (D, LightGreen) >>
+class "Refers To" as Rel_RefersTo << (D, LightGreen) >>
+
+' Connect entities via relationships
+User "1" -- Rel_Owns
+Rel_Owns -- "N" PasswordEntry
+
+User "1" -- Rel_Answers
+Rel_Answers -- "N" UserSecurityAnswer
+
+UserSecurityAnswer "N" -- Rel_RefersTo
+Rel_RefersTo -- "1" SecurityQuestion
+
+@enduml
